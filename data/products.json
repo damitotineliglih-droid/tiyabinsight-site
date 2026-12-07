@@ -140,15 +140,15 @@
     },
     {
       "id": "pack-stockage-usb-pro",
-      "name": "Lot Clés USB 3.2 (64 Go) & Disque 1 To",
+      "name": "Lot Clés USB 2GB à 128GB",
       "category": "Clés USB et stockage",
-      "priceFrom": 45000,
+      "priceFrom": 2500,
       "badge": "Sauvegarde",
       "description": "Supports de transfert chiffrés et sauvegarde physique pour archives comptables et pièces justificatives.",
       "specs": [
         {
           "label": "Capacités",
-          "value": "Clés 64 Go / 128 Go · HDD 1 To"
+          "value": "Clés 2 Go / 128 Go "
         },
         {
           "label": "Interface",
@@ -159,7 +159,7 @@
           "value": "À l'unité ou en lot (×10)"
         }
       ],
-      "image": "/assets/prod-storage.svg"
+      "image": "/assets/uploads/affiche_cles_usb_1080x1080-1-.png"
     },
     {
       "id": "hp-elitebook-840-g10",
