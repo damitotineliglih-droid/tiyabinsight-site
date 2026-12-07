@@ -1303,6 +1303,11 @@
   const telemetry = {
     sessionId: "s_" + Math.random().toString(36).slice(2, 10),
     startedAt: Date.now(),
+    page: window.location.pathname || "/",
+    entryHash: window.location.hash || "",
+    lang: document.documentElement.lang || "fr",
+    viewport: window.innerWidth + "x" + window.innerHeight,
+    screen: (window.screen && window.screen.width ? window.screen.width + "x" + window.screen.height : ""),
     utm: params.get("utm_source") || "direct",
     utmMedium: params.get("utm_medium") || "",
     utmCampaign: params.get("utm_campaign") || "",
@@ -1428,6 +1433,12 @@
     const bounced = durationSec < 10 && telemetry.interactions === 0 && telemetry.maxScrollPct < 25;
     const payload = JSON.stringify({
       sessionId: telemetry.sessionId,
+      startedAt: telemetry.startedAt,
+      page: telemetry.page,
+      entryHash: telemetry.entryHash,
+      lang: telemetry.lang,
+      viewport: telemetry.viewport,
+      screen: telemetry.screen,
       utm: telemetry.utm,
       utmMedium: telemetry.utmMedium,
       utmCampaign: telemetry.utmCampaign,
@@ -1448,7 +1459,7 @@
       events: telemetry.events
     });
     if (sync && navigator.sendBeacon) {
-      navigator.sendBeacon("/api/analytics", payload);
+      navigator.sendBeacon("/api/analytics", new Blob([payload], { type: "application/json" }));
     } else {
       fetch("/api/analytics", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
     }
@@ -1461,6 +1472,14 @@
   }, { passive: true });
 
   window.addEventListener("pagehide", () => flushTelemetry(true));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushTelemetry(true);
+  });
+  /* Envoi intermédiaire : évite de perdre la session si l'onglet est fermé brutalement.
+     Le même identifiant de session écrase l'enregistrement précédent (pas de doublon). */
+  setInterval(() => {
+    if (telemetry.interactions > 0) flushTelemetry(false);
+  }, 45000);
 
   /* Bandeau Cookies */
   const cookieBanner = document.getElementById("cookie-banner");

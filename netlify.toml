@@ -1,6 +1,16 @@
 [build]
   publish = "."
 
+[functions]
+  directory = "netlify/functions"
+
+# Collecteur d'audience first-party (Netlify Function)
+[[redirects]]
+  from = "/api/analytics"
+  to = "/.netlify/functions/analytics"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/admin/*"
   [headers.values]

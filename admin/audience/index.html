@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Audience — TIYAB Insight</title>
+<link rel="icon" type="image/png" href="/assets/pastille-5s-claire.png">
+<style>
+  :root{
+    --bleu:#1E3A5F; --vert:#047857; --fond:#F8FAFC; --texte:#0F172A;
+    --gris:#475569; --bord:#E2E8F0; --blanc:#FFFFFF; --rouge:#B91C1C;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    background:var(--fond); color:var(--texte); font-size:16px; line-height:1.5;
+  }
+  a{color:var(--bleu)}
+  .top{
+    background:var(--bleu); color:#fff; padding:14px 20px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .top img{height:34px; display:block}
+  .top nav{display:flex; gap:10px; flex-wrap:wrap}
+  .top nav a{
+    color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.35);
+    padding:7px 12px; border-radius:8px; font-size:.9rem;
+  }
+  .top nav a:hover{background:rgba(255,255,255,.12)}
+  main{max-width:1180px; margin:0 auto; padding:24px 18px 60px}
+  h1{font-size:1.55rem; margin:0 0 6px}
+  h2{font-size:1.05rem; margin:0 0 12px; color:var(--bleu)}
+  .muted{color:var(--gris); font-size:.9rem}
+  .panel{
+    background:var(--blanc); border:1px solid var(--bord); border-radius:12px;
+    padding:18px; margin-bottom:18px;
+  }
+  .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:14px 0 18px}
+  select,button,input{
+    font:inherit; padding:9px 12px; border-radius:8px; border:1px solid #CBD5E1; background:#fff;
+  }
+  button{cursor:pointer}
+  .btn{background:var(--vert); color:#fff; border-color:var(--vert); font-weight:600}
+  .btn:hover{filter:brightness(.95)}
+  .btn.ghost{background:#fff; color:var(--bleu); border-color:#CBD5E1}
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px}
+  .kpi{background:var(--blanc); border:1px solid var(--bord); border-radius:12px; padding:14px}
+  .kpi .v{font-size:1.6rem; font-weight:700; color:var(--bleu); line-height:1.2}
+  .kpi .l{font-size:.82rem; color:var(--gris); text-transform:uppercase; letter-spacing:.03em}
+  .cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+  .bars{display:flex; flex-direction:column; gap:8px}
+  .bar{display:grid; grid-template-columns:1fr auto; gap:8px; font-size:.9rem}
+  .bar .track{grid-column:1/-1; height:7px; background:#EDF2F7; border-radius:99px; overflow:hidden}
+  .bar .fill{height:100%; background:linear-gradient(90deg,#047857,#10B981); border-radius:99px}
+  .bar .lbl{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .bar .n{font-variant-numeric:tabular-nums; color:var(--gris)}
+  table{width:100%; border-collapse:collapse; font-size:.86rem}
+  th,td{padding:8px 8px; border-bottom:1px solid var(--bord); text-align:left; vertical-align:top}
+  th{color:var(--gris); font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em}
+  tbody tr:hover{background:#F8FAFC}
+  .tag{display:inline-block; padding:1px 7px; border-radius:99px; font-size:.72rem; font-weight:600}
+  .tag.ok{background:#DCFCE7; color:#166534}
+  .tag.warn{background:#FEF3C7; color:#92400E}
+  .tag.bad{background:#FEE2E2; color:#991B1B}
+  .tag.info{background:#E0E7FF; color:#3730A3}
+  .table-wrap{overflow-x:auto}
+  .login{max-width:430px; margin:60px auto}
+  .login label{display:block; margin:10px 0 6px; font-weight:600; font-size:.92rem}
+  .login input{width:100%}
+  .msg{margin-top:12px; font-size:.9rem}
+  .msg.err{color:var(--rouge)}
+  .msg.ok{color:var(--vert)}
+  .hidden{display:none !important}
+  footer{max-width:1180px; margin:0 auto; padding:0 18px 30px; color:var(--gris); font-size:.82rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="/assets/logo-tiyab-blanc.png" alt="TIYAB Insight">
+  <nav>
+    <a href="/admin/">← Administration</a>
+    <a href="/" target="_blank" rel="noopener">Voir le site</a>
+    <a href="#" id="logout" class="hidden">Déconnexion</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Écran de connexion -->
+  <section id="login" class="panel login hidden">
+    <h1>Audience du site</h1>
+    <p class="muted">Tableau de bord privé. Entrez le mot de passe défini dans Netlify
+      (variable <code>AUDIENCE_TOKEN</code>).</p>
+    <label for="token">Mot de passe</label>
+    <input id="token" type="password" autocomplete="current-password" placeholder="AUDIENCE_TOKEN">
+    <div style="margin-top:14px"><button id="login-btn" class="btn" type="button">Afficher les statistiques</button></div>
+    <div id="login-msg" class="msg err" role="alert"></div>
+  </section>
+
+  <!-- Tableau de bord -->
+  <section id="dash" class="hidden">
+    <h1>Audience du site</h1>
+    <p class="muted" id="subtitle">Mesure d'audience anonyme, sans cookie — données first-party stockées sur votre hébergement.</p>
+
+    <div class="toolbar">
+      <label for="days" class="muted">Période</label>
+      <select id="days">
+        <option value="7">7 derniers jours</option>
+        <option value="30" selected>30 derniers jours</option>
+        <option value="90">90 derniers jours</option>
+        <option value="365">12 mois</option>
+      </select>
+      <button id="refresh" class="btn" type="button">Actualiser</button>
+      <button id="csv" class="btn ghost" type="button">Télécharger CSV</button>
+      <span class="muted" id="updated"></span>
+    </div>
+
+    <div id="notice" class="panel hidden"></div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="cols" style="margin-top:18px">
+      <div class="panel"><h2>Pages vues</h2><div class="bars" id="b-pages"></div></div>
+      <div class="panel"><h2>Sources de trafic</h2><div class="bars" id="b-sources"></div></div>
+      <div class="panel"><h2>Sites référents</h2><div class="bars" id="b-referrers"></div></div>
+      <div class="panel"><h2>Campagnes (utm_campaign)</h2><div class="bars" id="b-campaigns"></div></div>
+      <div class="panel"><h2>Recherches sur le site</h2><div class="bars" id="b-searches"></div></div>
+      <div class="panel"><h2>Actions des visiteurs</h2><div class="bars" id="b-events"></div></div>
+      <div class="panel"><h2>Pays</h2><div class="bars" id="b-countries"></div></div>
+      <div class="panel"><h2>Appareils & réseau</h2><div class="bars" id="b-devices"></div><div class="bars" id="b-networks" style="margin-top:12px"></div></div>
+      <div class="panel"><h2>Codes promo utilisés</h2><div class="bars" id="b-promos"></div></div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h2>Derniers parcours visiteurs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th><th>Source</th><th>Référent</th><th>Appareil</th><th>Pays</th>
+              <th>Temps</th><th>Scroll</th><th>Actions</th><th>Devis</th><th>Promo</th>
+            </tr>
+          </thead>
+          <tbody id="recent"></tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:10px">60 sessions les plus récentes. Aucune adresse IP ni donnée personnelle n'est stockée.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  TIYAB Insight — tableau de bord interne. Données conservées 25 mois maximum.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "tiyab_audience_token";
+  var el = function (id) { return document.getElementById(id); };
+  var token = sessionStorage.getItem(KEY) || "";
+
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function nf(n) { return new Intl.NumberFormat("fr-FR").format(Number(n) || 0); }
+  function dur(sec) {
+    sec = Number(sec) || 0;
+    if (sec < 60) return sec + " s";
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + " min " + (s < 10 ? "0" : "") + s;
+  }
+  function when(ts) {
+    if (!ts) return "—";
+    var d = new Date(ts);
+    return d.toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function showLogin(message) {
+    el("login").classList.remove("hidden");
+    el("dash").classList.add("hidden");
+    el("logout").classList.add("hidden");
+    el("login-msg").textContent = message || "";
+  }
+  function showDash() {
+    el("login").classList.add("hidden");
+    el("dash").classList.remove("hidden");
+    el("logout").classList.remove("hidden");
+  }
+
+  function bars(target, items, emptyLabel) {
+    var box = el(target);
+    if (!items || !items.length) {
+      box.innerHTML = '<p class="muted" style="margin:0">' + esc(emptyLabel || "Aucune donnée sur la période.") + "</p>";
+      return;
+    }
+    var max = Math.max.apply(null, items.map(function (i) { return i.count || 0; })) || 1;
+    box.innerHTML = items.map(function (i) {
+      var pct = Math.max(4, Math.round(((i.count || 0) / max) * 100));
+      return '<div class="bar">' +
+        '<span class="lbl" title="' + esc(i.label) + '">' + esc(i.label) + '</span>' +
+        '<span class="n">' + nf(i.count) + '</span>' +
+        '<span class="track"><span class="fill" style="width:' + pct + '%"></span></span>' +
+        '</div>';
+    }).join("");
+  }
+
+  function kpi(label, value, hint) {
+    return '<div class="kpi"><div class="v">' + value + '</div><div class="l">' + esc(label) + "</div>" +
+      (hint ? '<div class="muted" style="font-size:.78rem;margin-top:4px">' + esc(hint) + "</div>" : "") + "</div>";
+  }
+
+  function render(data) {
+    var t = data.totals;
+    el("kpis").innerHTML = [
+      kpi("Sessions", nf(t.sessions)),
+      kpi("Temps moyen", dur(t.avgDuration)),
+      kpi("Scroll moyen", nf(t.avgScroll) + " %"),
+      kpi("Taux de rebond", nf(t.bounceRate) + " %"),
+      kpi("Devis envoyés", nf(t.forms), t.formAbandons ? nf(t.formAbandons) + " formulaire(s) abandonné(s)" : ""),
+      kpi("Conversions", nf(t.conversionRate) + " %", "devis / sessions"),
+    ].join("");
+
+    bars("b-pages", data.top.pages);
+    bars("b-sources", data.top.sources);
+    bars("b-referrers", data.top.referrers);
+    bars("b-campaigns", data.top.campaigns, "Aucune campagne UTM sur la période.");
+    bars("b-searches", data.top.searches, "Aucune recherche enregistrée.");
+    bars("b-events", data.top.events);
+    bars("b-countries", data.top.countries, "Pays indisponible.");
+    bars("b-devices", data.top.devices);
+    bars("b-networks", data.top.networks);
+    bars("b-promos", data.top.promos, "Aucun code promo utilisé.");
+
+    el("recent").innerHTML = data.recent.length
+      ? data.recent.map(function (r) {
+          var devis = r.formSubmitted
+            ? '<span class="tag ok">envoyé</span>'
+            : r.formAbandoned
+              ? '<span class="tag warn">abandonné</span>'
+              : '<span class="tag info">—</span>';
+          return "<tr>" +
+            "<td>" + esc(when(r.t)) + "</td>" +
+            "<td>" + esc(r.source) + (r.medium ? ' <span class="muted">/ ' + esc(r.medium) + "</span>" : "") + "</td>" +
+            "<td>" + esc(r.referrer) + "</td>" +
+            "<td>" + esc(r.device || "—") + (r.network ? ' <span class="muted">· ' + esc(r.network) + "</span>" : "") + "</td>" +
+            "<td>" + esc(r.country || "—") + "</td>" +
+            "<td>" + dur(r.duration) + "</td>" +
+            "<td>" + nf(r.scroll) + " %</td>" +
+            "<td>" + nf(r.interactions) + (r.bounced ? ' <span class="tag bad">rebond</span>' : "") + "</td>" +
+            "<td>" + devis + "</td>" +
+            "<td>" + (r.promo ? '<span class="tag info">' + esc(r.promo) + "</span>" : "—") + "</td>" +
+            "</tr>";
+        }).join("")
+      : '<tr><td colspan="10" class="muted">Aucune session enregistrée pour cette période.</td></tr>';
+
+    var from = new Date(data.range.from).toLocaleDateString("fr-FR");
+    var to = new Date(data.range.to).toLocaleDateString("fr-FR");
+    el("subtitle").textContent = "Période du " + from + " au " + to + " — mesure anonyme, sans cookie, stockée sur votre hébergement.";
+    el("updated").textContent = "Actualisé à " + new Date().toLocaleTimeString("fr-FR");
+    el("notice").classList.add("hidden");
+  }
+
+  async function load(days, silent) {
+    try {
+      var r = await fetch("/api/analytics?days=" + encodeURIComponent(days), {
+        headers: { "x-audience-token": token },
+        cache: "no-store",
+      });
+      var data = await r.json().catch(function () { return {}; });
+      if (r.status === 401) { showLogin("Mot de passe incorrect."); return; }
+      if (r.status === 503) {
+        showDash();
+        var box = el("notice");
+        box.classList.remove("hidden");
+        box.innerHTML = '<h2 style="margin-top:0">Configuration à terminer</h2><p>' +
+          esc(data.message || "Le collecteur n'est pas encore configuré.") + "</p>";
+        return;
+      }
+      if (!r.ok) throw new Error(data.error || ("HTTP " + r.status));
+      render(data);
+    } catch (e) {
+      if (!silent) {
+        showDash();
+        var b = el("notice");
+        b.classList.remove("hidden");
+        b.innerHTML = '<h2 style="margin-top:0">Erreur</h2><p>Impossible de charger les statistiques (' +
+          esc(e.message) + "). Vérifiez que le déploiement Netlify a bien réussi.</p>";
+      }
+    }
+  }
+
+  el("login-btn").addEventListener("click", function () {
+    token = (el("token").value || "").trim();
+    if (!token) { el("login-msg").textContent = "Entrez le mot de passe."; return; }
+    sessionStorage.setItem(KEY, token);
+    el("login-msg").textContent = "";
+    showDash();
+    load(el("days").value);
+  });
+  el("token").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") el("login-btn").click();
+  });
+
+  el("refresh").addEventListener("click", function () { load(el("days").value); });
+  el("days").addEventListener("change", function () { load(el("days").value); });
+
+  el("csv").addEventListener("click", async function () {
+    try {
+      var r = await fetch("/api/analytics?format=csv&days=" + encodeURIComponent(el("days").value), {
+        headers: { "x-audience-token": token },
+        cache: "no-store",
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      var blob = await r.blob();
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "audience-tiyab-" + el("days").value + "j.csv";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    } catch (e) {
+      alert("Export impossible : " + e.message);
+    }
+  });
+
+  el("logout").addEventListener("click", function (e) {
+    e.preventDefault();
+    sessionStorage.removeItem(KEY);
+    token = "";
+    el("token").value = "";
+    showLogin("");
+  });
+
+  if (token) { showDash(); load("30", true); } else { showLogin(""); }
+})();
+</script>
+</body>
+</html>
