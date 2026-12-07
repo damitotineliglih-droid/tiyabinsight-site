@@ -20,6 +20,21 @@ const MAX_BODY = 16 * 1024; // 16 Ko : largement suffisant pour une session
 const MAX_DAYS = 365;
 const MAX_SESSIONS = 20000;
 
+/* Ouvre le stockage. En cas d'absence de configuration, on lève une erreur
+   identifiable pour renvoyer un message clair au lieu d'un 502 opaque. */
+function openStore() {
+  try {
+    return getStore(STORE_NAME);
+  } catch (err) {
+    const e = new Error(
+      "Le stockage Netlify Blobs n'est pas disponible. Vérifiez que le fichier package.json est bien présent à la racine du dépôt, puis relancez un déploiement.",
+    );
+    e.code = "BLOBS_UNAVAILABLE";
+    e.cause = err;
+    throw e;
+  }
+}
+
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -133,7 +148,7 @@ async function collect(req, context) {
     countryCode: str(context && context.geo && context.geo.country && context.geo.country.code, 4),
   };
 
-  const store = getStore(STORE_NAME);
+  const store = openStore();
   await store.setJSON(`${PREFIX}${day}/${sessionId}.json`, record);
 
   return json({ ok: true });
@@ -232,7 +247,7 @@ async function report(req, url) {
   const since = new Date(now - days * 86400000);
   const sinceDay = since.toISOString().slice(0, 10);
 
-  const store = getStore(STORE_NAME);
+  const store = openStore();
   const keys = await listKeys(store, sinceDay, MAX_SESSIONS);
   const rows = await fetchAll(store, keys);
 
@@ -386,6 +401,9 @@ export default async (req, context) => {
     return json({ error: "méthode non autorisée" }, 405);
   } catch (err) {
     console.error("analytics function error", err);
-    return json({ error: "erreur serveur" }, 500);
+    if (err && err.code === "BLOBS_UNAVAILABLE") {
+      return json({ error: "stockage", message: err.message }, 503);
+    }
+    return json({ error: "erreur serveur", message: String((err && err.message) || err).slice(0, 200) }, 500);
   }
 };

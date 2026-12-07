@@ -1,0 +1,12 @@
+{
+  "name": "tiyab-insight-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site TIYAB Insight + fonctions Netlify (collecteur d'audience first-party)",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
+  }
+}

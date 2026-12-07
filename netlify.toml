@@ -1,8 +1,15 @@
 [build]
   publish = "."
+  # Installe les dépendances (dont @netlify/blobs) utilisées par la fonction.
+  command = "npm install --no-audit --no-fund"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [functions]
   directory = "netlify/functions"
+  # esbuild embarque les dépendances (dont @netlify/blobs) dans la fonction.
+  node_bundler = "esbuild"
 
 # Collecteur d'audience first-party (Netlify Function)
 [[redirects]]
