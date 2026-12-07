@@ -1,0 +1,211 @@
+{
+  "products": [
+    {
+      "id": "hp-probook-450-g10",
+      "name": "HP ProBook 450 G10 — Professionnel",
+      "category": "PC portables",
+      "priceFrom": 485000,
+      "badge": "Recommandé PME",
+      "description": "Portable professionnel 15,6\" conçu pour la gestion financière, Excel avancé et Power BI en mobilité.",
+      "specs": [
+        {
+          "label": "Processeur",
+          "value": "Intel Core i5 (13e gén.)"
+        },
+        {
+          "label": "Mémoire / Stockage",
+          "value": "16 Go RAM · SSD 512 Go"
+        },
+        {
+          "label": "Garantie & Support",
+          "value": "1 an constructeur + support 48 h"
+        }
+      ],
+      "image": "/assets/prod-laptop.svg"
+    },
+    {
+      "id": "hp-pro-tower-290-g9",
+      "name": "HP Pro Tower 290 G9 + Écran 22\"",
+      "category": "Ordinateurs de bureau",
+      "priceFrom": 395000,
+      "badge": "Poste fixe",
+      "description": "Station de travail fiable pour comptabilité, accueil hôtelier, régies et secrétariats de mairies.",
+      "specs": [
+        {
+          "label": "Processeur",
+          "value": "Intel Core i5 · Windows 11 Pro"
+        },
+        {
+          "label": "Mémoire / Stockage",
+          "value": "8 Go RAM · SSD 512 Go"
+        },
+        {
+          "label": "Écran inclus",
+          "value": "HP P22v G5 Full HD 21,5\""
+        }
+      ],
+      "image": "/assets/prod-desktop.svg"
+    },
+    {
+      "id": "epson-ecotank-l3250",
+      "name": "Epson EcoTank L3250 — Multifonction Wi-Fi",
+      "category": "Imprimantes",
+      "priceFrom": 145000,
+      "badge": "Coût/page réduit",
+      "description": "Imprimante 3-en-1 à réservoirs d'encre haute capacité pour impressions quotidiennes sans rupture de cartouches.",
+      "specs": [
+        {
+          "label": "Fonctions",
+          "value": "Impression, numérisation, copie"
+        },
+        {
+          "label": "Connectivité",
+          "value": "USB + Wi-Fi Direct"
+        },
+        {
+          "label": "Autonomie",
+          "value": "Jusqu'à 4 500 pages noir / 7 500 couleur"
+        }
+      ],
+      "image": "/assets/prod-printer-epson.svg"
+    },
+    {
+      "id": "hp-laserjet-pro-4003dw",
+      "name": "HP LaserJet Pro 4003dw — Réseau",
+      "category": "Imprimantes",
+      "priceFrom": 265000,
+      "badge": "Haute cadence",
+      "description": "Imprimante laser monochrome rapide (40 ppm) avec recto-verso automatique pour PME et administrations.",
+      "specs": [
+        {
+          "label": "Vitesse",
+          "value": "40 pages / minute (A4)"
+        },
+        {
+          "label": "Fonctions",
+          "value": "Recto-verso auto · Ethernet & Wi-Fi"
+        },
+        {
+          "label": "Volume conseillé",
+          "value": "Jusqu'à 4 000 pages / mois"
+        }
+      ],
+      "image": "/assets/prod-printer-hp.svg"
+    },
+    {
+      "id": "kit-cameras-ip-pro",
+      "name": "Kit Vidéosurveillance IP PoE (4 Caméras)",
+      "category": "Caméras",
+      "priceFrom": 290000,
+      "badge": "Sécurité site",
+      "description": "Système complet NVR + 4 caméras HD vision nocturne pour boutiques, hôtels, entrepôts et mairies.",
+      "specs": [
+        {
+          "label": "Résolution",
+          "value": "Full HD 1080p / 4 MP · Vision nuit 30 m"
+        },
+        {
+          "label": "Stockage",
+          "value": "Enregistreur NVR 1 To inclus"
+        },
+        {
+          "label": "Accès",
+          "value": "Consultation distante sécurisée"
+        }
+      ],
+      "image": "/assets/prod-camera.svg"
+    },
+    {
+      "id": "onduleur-apc-1200va",
+      "name": "Onduleur APC Back-UPS 1200 VA / 650 W",
+      "category": "Onduleurs",
+      "priceFrom": 98000,
+      "badge": "Continuité IT",
+      "description": "Protection contre les coupures et variations de tension pour sauvegarder vos postes et serveurs locaux.",
+      "specs": [
+        {
+          "label": "Capacité",
+          "value": "1200 VA / 650 W · Régulation AVR"
+        },
+        {
+          "label": "Prises",
+          "value": "6 prises protégées (Schuko/IEC)"
+        },
+        {
+          "label": "Usage",
+          "value": "1 PC + écran + box/switch (20-35 min)"
+        }
+      ],
+      "image": "/assets/prod-ups.svg"
+    },
+    {
+      "id": "pack-stockage-usb-pro",
+      "name": "Lot Clés USB 3.2 (64 Go) & Disque 1 To",
+      "category": "Clés USB et stockage",
+      "priceFrom": 45000,
+      "badge": "Sauvegarde",
+      "description": "Supports de transfert chiffrés et sauvegarde physique pour archives comptables et pièces justificatives.",
+      "specs": [
+        {
+          "label": "Capacités",
+          "value": "Clés 64 Go / 128 Go · HDD 1 To"
+        },
+        {
+          "label": "Interface",
+          "value": "USB 3.2 Gen 1 haute vitesse"
+        },
+        {
+          "label": "Conditionnement",
+          "value": "À l'unité ou en lot (×10)"
+        }
+      ],
+      "image": "/assets/prod-storage.svg"
+    },
+    {
+      "id": "hp-elitebook-840-g10",
+      "name": "HP EliteBook 840 G10 — Direction",
+      "category": "PC portables",
+      "priceFrom": 640000,
+      "badge": "Direction & DAF",
+      "description": "Ultrabook aluminium 14\" haute autonomie conçu pour les dirigeants, DAF et chefs de mission.",
+      "specs": [
+        {
+          "label": "Processeur",
+          "value": "Intel Core i7 (13e gén.)"
+        },
+        {
+          "label": "Mémoire / Stockage",
+          "value": "16 Go RAM · SSD NVMe 512 Go"
+        },
+        {
+          "label": "Garantie & Support",
+          "value": "1 an + support prioritaire 48 h"
+        }
+      ],
+      "image": "/assets/prod-laptop.svg"
+    },
+    {
+      "id": "onduleur-eaton-1600va",
+      "name": "Onduleur Eaton 1200 VA",
+      "category": "Onduleurs",
+      "priceFrom": 130000,
+      "badge": "Zéro coupure",
+      "description": "Onduleur Eaton : protège votre matériel pendant les coupures et les variations de courant.",
+      "specs": [
+        {
+          "label": "Puissance",
+          "value": "1200 VA / 750 W"
+        },
+        {
+          "label": "Batterie",
+          "value": "Plomb étanche, remplaçable"
+        },
+        {
+          "label": "Usage conseillé",
+          "value": "1 à 2 postes de travail"
+        }
+      ],
+      "image": "/assets/uploads/EATON-TIYAB--TOGO.webp"
+    }
+  ]
+}

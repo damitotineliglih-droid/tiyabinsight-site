@@ -1,0 +1,266 @@
+# =====================================================================
+# Decap CMS — configuration TIYAB Insight
+# Backend : GitHub + fournisseur OAuth de Netlify (recommandé en 2026)
+# ---------------------------------------------------------------------
+# Le dépôt GitHub utilisé est : damitotineliglih-droid/tiyabinsight-site
+# (compte GitHub : damitotineliglih-droid — dépôt « tiyabinsight-site »)
+# Si vous renommez ce dépôt, adaptez la ligne "repo:" ci-dessous.
+# =====================================================================
+backend:
+  name: github
+  repo: damitotineliglih-droid/tiyabinsight-site
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+locale: "fr"
+
+# Adresse publique du site (lien « Voir le site » dans l'interface)
+site_url: https://tiyabinsight.netlify.app
+display_url: https://tiyabinsight.netlify.app
+
+# Logo affiché sur l'écran de connexion (chemin relatif à la racine du site :
+# fonctionne aussi bien en local qu'avec un domaine personnalisé).
+logo:
+  src: /assets/tiyab-insight-logo-bleu-nuit.png
+  show_in_header: true
+
+# Facultatif : une fois l'adresse définitive connue, vous pouvez ajouter
+#   site_url: https://votre-domaine
+#   display_url: https://votre-domaine
+# pour faire apparaître un lien « Voir le site » dans l'interface.
+
+# Médias : les images importées sont enregistrées dans assets/uploads
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  # ===================================================================
+  # 1. CATALOGUE PRODUITS
+  # ===================================================================
+  - name: "catalogue"
+    label: "Boutique IT"
+    files:
+      - label: "Produits TIYAB Insight"
+        name: "products"
+        file: "data/products.json"
+        fields:
+          - label: "Liste des produits"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.priceFrom}} FCFA HT"
+            label_singular: "un produit"
+            fields:
+              - { label: "Identifiant (slug, sans espaces)", name: "id", widget: "string", hint: "Exemple : hp-probook-450-g10" }
+              - { label: "Nom du produit", name: "name", widget: "string" }
+              - label: "Catégorie"
+                name: "category"
+                widget: "select"
+                options:
+                  - "PC portables"
+                  - "Ordinateurs de bureau"
+                  - "Imprimantes"
+                  - "Caméras"
+                  - "Onduleurs"
+                  - "Clés USB et stockage"
+              - { label: "Prix (FCFA HT)", name: "priceFrom", widget: "number", value_type: "int" }
+              - { label: "Badge court (ex : Recommandé PME)", name: "badge", widget: "string", required: false }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Photo du produit", name: "image", widget: "image" }
+              - label: "Caractéristiques techniques"
+                name: "specs"
+                widget: "list"
+                summary: "{{fields.label}} : {{fields.value}}"
+                label_singular: "une caractéristique"
+                fields:
+                  - { label: "Intitulé", name: "label", widget: "string" }
+                  - { label: "Valeur", name: "value", widget: "string" }
+
+  # ===================================================================
+  # 2. CONTENUS, TARIFS, CAS CLIENT, ÉQUIPE
+  # ===================================================================
+  - name: "site_content"
+    label: "Contenus, Tarifs & Cas Client"
+    files:
+      - label: "Configuration générale du site"
+        name: "site_content"
+        file: "data/site-content.json"
+        fields:
+          - label: "Référencement SEO"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Titre Google", name: "title", widget: "string" }
+              - { label: "Meta Description", name: "description", widget: "text" }
+              - { label: "Mots-clés SEO", name: "keywords", widget: "text" }
+
+          - label: "Mesure d'audience (Analytics)"
+            name: "analytics"
+            widget: "object"
+            fields:
+              - { label: "Jeton Cloudflare Web Analytics", name: "cloudflareToken", widget: "string", required: false }
+              - { label: "ID Google Analytics 4 (G-XXXXXXX)", name: "ga4Id", widget: "string", required: false }
+              - { label: "Domaine Plausible", name: "plausibleDomain", widget: "string", required: false }
+              - { label: "ID LinkedIn Insight Tag", name: "linkedinPartnerId", widget: "string", required: false }
+              - { label: "ID Meta Pixel", name: "metaPixelId", widget: "string", required: false }
+              - { label: "ID TikTok Pixel", name: "tiktokPixelId", widget: "string", required: false }
+
+          - label: "Hero (Accueil)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Surtitre", name: "kicker", widget: "string" }
+              - { label: "Titre — ligne 1", name: "titleLine1", widget: "string" }
+              - { label: "Titre — ligne 2", name: "titleLine2", widget: "string" }
+              - { label: "Sous-titre", name: "subtitle", widget: "text" }
+
+          - label: "Titres et introductions des sections"
+            name: "sections"
+            widget: "object"
+            fields:
+              - { label: "Surtitre — Profils", name: "profilesKicker", widget: "string" }
+              - { label: "Titre — Profils", name: "profilesTitle", widget: "string" }
+              - { label: "Intro — Profils", name: "profilesIntro", widget: "text" }
+              - { label: "Surtitre — Offres IT", name: "itKicker", widget: "string" }
+              - { label: "Titre — Offres IT", name: "itTitle", widget: "string" }
+              - { label: "Intro — Offres IT", name: "itIntro", widget: "text" }
+              - { label: "Surtitre — Data", name: "dataKicker", widget: "string" }
+              - { label: "Titre — Data", name: "dataTitle", widget: "string" }
+              - { label: "Intro — Data", name: "dataIntro", widget: "text" }
+              - { label: "Surtitre — Méthode", name: "methodKicker", widget: "string" }
+              - { label: "Titre — Méthode", name: "methodTitle", widget: "string" }
+              - { label: "Surtitre — Contact", name: "contactKicker", widget: "string" }
+              - { label: "Titre — Contact", name: "contactTitle", widget: "string" }
+              - { label: "Intro — Contact", name: "contactIntro", widget: "text" }
+              - { label: "Texte du pied de page", name: "footerText", widget: "text" }
+
+          - label: "Parcours par profil (Personas)"
+            name: "personas"
+            widget: "list"
+            summary: "{{fields.badge}} — {{fields.title}}"
+            label_singular: "un profil"
+            fields:
+              - { label: "Badge", name: "badge", widget: "string" }
+              - { label: "Titre", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Texte du bouton", name: "cta", widget: "string" }
+
+          - label: "Étapes de la méthode"
+            name: "methodSteps"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.delay}}"
+            label_singular: "une étape"
+            fields:
+              - { label: "Titre", name: "title", widget: "string" }
+              - { label: "Délai affiché", name: "delay", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Calculateur Pack IT (prix en FCFA)"
+            name: "calculator"
+            widget: "object"
+            fields:
+              - { label: "Prix PC portable", name: "laptopPrice", widget: "number", value_type: "int" }
+              - { label: "Libellé PC portable", name: "laptopLabel", widget: "string" }
+              - { label: "Prix PC bureau", name: "desktopPrice", widget: "number", value_type: "int" }
+              - { label: "Libellé PC bureau", name: "desktopLabel", widget: "string" }
+              - { label: "Prix Epson", name: "epsonPrice", widget: "number", value_type: "int" }
+              - { label: "Libellé Epson", name: "epsonLabel", widget: "string" }
+              - { label: "Prix imprimante HP", name: "hpPrinterPrice", widget: "number", value_type: "int" }
+              - { label: "Libellé imprimante HP", name: "hpPrinterLabel", widget: "string" }
+              - { label: "Prix onduleur", name: "upsPrice", widget: "number", value_type: "int" }
+              - { label: "Prix support 48 h", name: "supportPrice", widget: "number", value_type: "int" }
+
+          - label: "Offres Data & Formations"
+            name: "dataOffers"
+            widget: "list"
+            summary: "{{fields.title}}"
+            label_singular: "une offre"
+            fields:
+              - { label: "Identifiant (slug)", name: "id", widget: "string" }
+              - { label: "Titre", name: "title", widget: "string" }
+              - { label: "Texte prix", name: "priceText", widget: "string", required: false }
+              - { label: "Badge statut", name: "priceBadge", widget: "string", required: false }
+              - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Tableaux de bord (démonstration)"
+            name: "dashboards"
+            widget: "object"
+            fields:
+              - label: "Exemple PME"
+                name: "pme"
+                widget: "object"
+                fields:
+                  - { label: "Libellé", name: "label", widget: "string" }
+                  - { label: "Valeur", name: "val", widget: "string" }
+                  - { label: "Delta", name: "delta", widget: "string" }
+                  - label: "Mini-indicateurs"
+                    name: "minis"
+                    widget: "list"
+                    summary: "{{fields.b}} — {{fields.span}}"
+                    fields:
+                      - { label: "Valeur", name: "b", widget: "string" }
+                      - { label: "Libellé", name: "span", widget: "string" }
+              - label: "Exemple Collectivité (B2G)"
+                name: "b2g"
+                widget: "object"
+                fields:
+                  - { label: "Libellé", name: "label", widget: "string" }
+                  - { label: "Valeur", name: "val", widget: "string" }
+                  - { label: "Delta", name: "delta", widget: "string" }
+                  - label: "Mini-indicateurs"
+                    name: "minis"
+                    widget: "list"
+                    summary: "{{fields.b}} — {{fields.span}}"
+                    fields:
+                      - { label: "Valeur", name: "b", widget: "string" }
+                      - { label: "Libellé", name: "span", widget: "string" }
+
+          - label: "Documents PDF B2G & Bailleurs"
+            name: "docs"
+            widget: "list"
+            summary: "{{fields.title}}"
+            label_singular: "un document"
+            fields:
+              - { label: "Titre affiché", name: "title", widget: "string" }
+              - { label: "Fichier PDF", name: "url", widget: "file" }
+              - { label: "Format et poids (ex : PDF · 140 Ko)", name: "meta", widget: "string" }
+
+          - label: "Cas client Hôtelier"
+            name: "caseStudy"
+            widget: "object"
+            fields:
+              - { label: "Surtitre", name: "kicker", widget: "string" }
+              - { label: "Badge statut (laisser vide si validé)", name: "statusBadge", widget: "string", required: false }
+              - { label: "Titre", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Indicateurs chiffrés"
+                name: "metrics"
+                widget: "list"
+                summary: "{{fields.value}} — {{fields.label}}"
+                fields:
+                  - { label: "Valeur", name: "value", widget: "string" }
+                  - { label: "Libellé", name: "label", widget: "string" }
+
+          - label: "Coordonnées & Réseaux"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Téléphone", name: "phone", widget: "string" }
+              - { label: "Numéro WhatsApp (sans +)", name: "whatsappNumber", widget: "string" }
+              - { label: "E-mail", name: "email", widget: "string" }
+              - { label: "Siège / Zone", name: "location", widget: "string" }
+              - { label: "Lien LinkedIn", name: "linkedin", widget: "string" }
+              - { label: "Lien TikTok", name: "tiktok", widget: "string" }
+              - { label: "Lien Facebook", name: "facebook", widget: "string" }
+
+          - label: "Équipe commerciale & liens de vente"
+            name: "salesReps"
+            widget: "list"
+            summary: "{{fields.name}} — code {{fields.code}}"
+            label_singular: "un commercial"
+            fields:
+              - { label: "Code promo", name: "code", widget: "string" }
+              - { label: "Nom", name: "name", widget: "string" }
+              - { label: "Remise (%)", name: "discountPct", widget: "number", value_type: "int" }
+              - { label: "Avantage affiché", name: "perkLabel", widget: "string" }
+              - { label: "Actif", name: "active", widget: "boolean" }

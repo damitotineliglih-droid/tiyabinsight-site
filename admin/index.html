@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration — TIYAB Insight</title>
+  <link rel="icon" type="image/png" href="../assets/pastille-5s-claire.png">
+  <!-- Decap CMS lit automatiquement ce fichier de configuration -->
+  <link href="config.yml" type="text/yaml" rel="cms-config-url">
+  <style>
+    #cms-loading {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #F8FAFC;
+      color: #1E3A5F;
+      font-family: Roboto, system-ui, -apple-system, Arial, sans-serif;
+      text-align: center;
+    }
+    #cms-loading h1 { margin: 0 0 12px; font-size: 1.4rem; }
+    #cms-loading p { margin: 0 0 8px; color: #475569; }
+    #cms-loading code { background: #E2E8F0; padding: 2px 6px; border-radius: 4px; }
+    #cms-loading .spin {
+      width: 34px; height: 34px; margin: 0 auto 18px;
+      border: 3px solid #CBD5E1; border-top-color: #047857; border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <!-- Message affiché uniquement pendant le chargement (ou si la config est inaccessible) -->
+  <div id="cms-loading">
+    <div>
+      <div class="spin" aria-hidden="true"></div>
+      <h1>Administration TIYAB Insight</h1>
+      <p>Chargement du gestionnaire de contenu…</p>
+      <p style="font-size:.85rem">Si ce message persiste, vérifiez que <code>admin/config.yml</code> est déployé et que le dépôt GitHub est bien relié à Netlify.</p>
+    </div>
+  </div>
+
+  <!-- Gestionnaire de contenu Decap CMS -->
+  <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // Retire l'écran de chargement dès que Decap CMS a monté son interface.
+    (function () {
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries += 1;
+        var root = document.getElementById("nc-root");
+        if ((root && root.childElementCount > 0) || tries > 100) {
+          var el = document.getElementById("cms-loading");
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+          clearInterval(timer);
+        }
+      }, 200);
+    })();
+  </script>
+</body>
+</html>

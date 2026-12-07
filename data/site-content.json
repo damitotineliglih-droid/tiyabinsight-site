@@ -1,0 +1,224 @@
+{
+  "seo": {
+    "title": "TIYAB Insight — Équipement IT professionnel & Data Analytics (Togo, Afrique francophone)",
+    "description": "TIYAB Insight : équipements informatiques HP et Epson, maintenance 48 h, tableaux de bord Excel et Power BI en 5 secondes, et formations pour PME, collectivités et bailleurs au Togo et en Afrique francophone.",
+    "keywords": "équipement informatique Togo, imprimante HP Epson Lomé, tableau de bord Power BI Togo, formation collectivités recettes locales, prestataire IT bailleurs de fonds Afrique francophone, TIYAB Insight"
+  },
+  "analytics": {
+    "cloudflareToken": "",
+    "ga4Id": "",
+    "plausibleDomain": "",
+    "linkedinPartnerId": "",
+    "metaPixelId": "",
+    "tiktokPixelId": ""
+  },
+  "hero": {
+    "kicker": "Équipement IT & Data Analytics · Togo & Afrique francophone",
+    "titleLine1": "Votre IT en continu.",
+    "titleLine2": "Vos chiffres en 5 secondes.",
+    "subtitle": "Nous équipons, entretenons et rendons lisibles les données des PME, collectivités et projets de développement : ordinateurs, imprimantes HP & Epson, tableaux de bord Excel / Power BI et formation des équipes."
+  },
+  "sections": {
+    "profilesKicker": "Par où commencer",
+    "profilesTitle": "Un parcours adapté à votre organisation",
+    "profilesIntro": "Que vous dirigiez une PME, une collectivité territoriale ou un programme financé par un bailleur, accédez directement aux outils pensés pour vos enjeux.",
+    "itKicker": "Offres IT Hardware & Packs Clef en Main",
+    "itTitle": "Calculez votre Pack IT ou parcourez la boutique",
+    "itIntro": "Tous nos équipements professionnels affichent un tarif clair en FCFA HT. Pas de paiement en ligne : vous demandez un devis sous 24 h ou commandez directement via WhatsApp.",
+    "dataKicker": "Solutions Data & Formations Collectivités",
+    "dataTitle": "Un indicateur clé doit se lire en 5 secondes",
+    "dataIntro": "Tableaux de bord Excel et Power BI sur mesure, gouvernance des recettes publiques et formation opérationnelle de vos équipes.",
+    "methodKicker": "Comment ça se passe",
+    "methodTitle": "De la demande au matériel installé et suivi",
+    "contactKicker": "Contact & Devis Express",
+    "contactTitle": "Recevez votre devis sous 24 h",
+    "contactIntro": "Décrivez votre projet en 5 champs. Votre demande est enregistrée immédiatement et vous recevez un accusé de réception instantané.",
+    "footerText": "Ingénierie informatique, équipements HP & Epson, Data Analytics et formations pour les entreprises, collectivités et bailleurs. Siège au Togo, interventions en Afrique francophone."
+  },
+  "personas": [
+    {
+      "badge": "Entreprises & PME",
+      "title": "Zéro panne IT et une marge suivie en temps réel",
+      "description": "Simulez votre Pack IT (PC, imprimante HP/Epson, onduleur, support 48 h), obtenez un prix indicatif en FCFA HT et recevez votre devis détaillé sous 24 h.",
+      "cta": "Composer mon Pack IT"
+    },
+    {
+      "badge": "Collectivités & Administrations",
+      "title": "Moderniser le parc et optimiser les recettes locales",
+      "description": "Téléchargez nos programmes de formation certifiés, consultez nos fiches techniques PDF et réservez un atelier de démonstration dans vos locaux (< 50 km).",
+      "cta": "Réserver un atelier démo"
+    },
+    {
+      "badge": "Bailleurs & Projets de développement",
+      "title": "Un partenaire fiable : matériel certifié et formation",
+      "description": "Traçabilité des données, transparence financière, renforcement des capacités des cadres et dossiers de conformité téléchargeables en un clic.",
+      "cta": "Prendre un contact institutionnel"
+    }
+  ],
+  "methodSteps": [
+    {
+      "title": "Vous décrivez le besoin",
+      "delay": "5 champs",
+      "description": "Organisation, contact, zone d'intervention, type de besoin et tranche de budget."
+    },
+    {
+      "title": "Nous chiffrons",
+      "delay": "≤ 24 h",
+      "description": "Un devis clair, poste par poste, en FCFA HT avec disponibilités garanties."
+    },
+    {
+      "title": "Nous livrons et installons",
+      "delay": "sur site",
+      "description": "Mise en service du parc, paramétrage réseau et prise en main par vos équipes."
+    },
+    {
+      "title": "Nous restons là",
+      "delay": "48 h",
+      "description": "Délai maximal d'intervention du support technique en cas d'incident."
+    }
+  ],
+  "calculator": {
+    "laptopPrice": 485000,
+    "laptopLabel": "PC Portable HP ProBook",
+    "desktopPrice": 395000,
+    "desktopLabel": "PC Bureau HP Pro Tower + Écran",
+    "epsonPrice": 145000,
+    "epsonLabel": "Epson EcoTank L3250",
+    "hpPrinterPrice": 265000,
+    "hpPrinterLabel": "HP LaserJet Pro 4003dw",
+    "upsPrice": 98000,
+    "supportPrice": 45000
+  },
+  "dataOffers": [
+    {
+      "id": "audit-data",
+      "title": "Audit Data & Dashboard",
+      "priceText": "",
+      "priceBadge": "tarif sur devis",
+      "description": "Diagnostic de vos fichiers existants et déploiement de votre premier tableau de bord Excel / Power BI lisible en 5 secondes."
+    },
+    {
+      "id": "formation-collectivites",
+      "title": "Formation Collectivités & Régies",
+      "priceText": "",
+      "priceBadge": "tarif sur devis",
+      "description": "Formation pratique des agents au suivi des recettes locales, à la traçabilité des pièces et au reporting mensuel."
+    },
+    {
+      "id": "atelier-demo",
+      "title": "Atelier de démonstration sur site",
+      "priceText": "Sur réservation",
+      "priceBadge": "",
+      "description": "Séance de prise en main en conditions réelles dans vos locaux (zone < 50 km), avec lecture chronométrée à 5 secondes."
+    }
+  ],
+  "dashboards": {
+    "pme": {
+      "label": "Marge nette du mois · Exemple PME",
+      "val": "18,4 %",
+      "delta": "+2,1 pts par rapport au mois précédent",
+      "minis": [
+        {
+          "b": "42,6 M",
+          "span": "CA FCFA (exemple)"
+        },
+        {
+          "b": "96 %",
+          "span": "Parc actif"
+        },
+        {
+          "b": "3",
+          "span": "Tickets ouverts"
+        }
+      ]
+    },
+    "b2g": {
+      "label": "Recouvrement recettes · Exemple Collectivité",
+      "val": "84,2 %",
+      "delta": "+14,5 pts après déploiement & formation",
+      "minis": [
+        {
+          "b": "18,9 M",
+          "span": "Recettes suivies"
+        },
+        {
+          "b": "12",
+          "span": "Agents formés"
+        },
+        {
+          "b": "5 s",
+          "span": "Lecture synthèse"
+        }
+      ]
+    }
+  },
+  "docs": [
+    {
+      "title": "Programme Formation Collectivités — Recettes locales",
+      "url": "/assets/docs/programme-formation-collectivites.pdf",
+      "meta": "PDF · 2 Ko"
+    },
+    {
+      "title": "Fiche Technique — Packs IT Clef en Main HP & Epson",
+      "url": "/assets/docs/fiche-technique-packs-it.pdf",
+      "meta": "PDF · 2 Ko"
+    },
+    {
+      "title": "Dossier Partenaires & Conformité Bailleurs (RIDA)",
+      "url": "/assets/docs/dossier-references-bailleurs.pdf",
+      "meta": "PDF · 2 Ko"
+    }
+  ],
+  "caseStudy": {
+    "kicker": "Cas client · Hôtellerie",
+    "statusBadge": "chiffres en cours de validation",
+    "title": "Un hôtel qui suit sa marge nette chaque matin",
+    "description": "Renouvellement complet du parc informatique d'accueil et de gestion, contrat de support préventif et déploiement d'un tableau de bord quotidien du taux d'occupation et de la marge. Le nom de l'établissement et les indicateurs chiffrés définitifs seront publiés dès validation finale avec le client.",
+    "metrics": [
+      {
+        "value": "À valider",
+        "label": "Pannes par trimestre"
+      },
+      {
+        "value": "À valider",
+        "label": "Temps de reporting"
+      },
+      {
+        "value": "5 s",
+        "label": "Lecture marge nette"
+      }
+    ]
+  },
+  "contact": {
+    "phone": "+228 72 33 32 31",
+    "whatsappNumber": "22872333231",
+    "email": "tiyab.services@gmail.com",
+    "location": "Togo · Interventions en Afrique francophone",
+    "linkedin": "https://www.linkedin.com/company/110121392/",
+    "tiktok": "https://www.tiktok.com/@tiyabin",
+    "facebook": "https://web.facebook.com/profile.php?id=61596601311552"
+  },
+  "salesReps": [
+    {
+      "code": "NICOLAS5",
+      "name": "Nicolas-D LIGLIH",
+      "discountPct": 5,
+      "perkLabel": "5 % de remise sur Pack IT",
+      "active": true
+    },
+    {
+      "code": "SALIFOU5",
+      "name": "Salifou (Commercial IT)",
+      "discountPct": 5,
+      "perkLabel": "5 % de remise sur Pack IT",
+      "active": true
+    },
+    {
+      "code": "ALICE5",
+      "name": "Alice (Commerciale B2B)",
+      "discountPct": 5,
+      "perkLabel": "5 % de remise sur Pack IT",
+      "active": true
+    }
+  ]
+}
