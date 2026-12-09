@@ -70,27 +70,27 @@
       "image": "/assets/uploads/epson-ecotank.jpg"
     },
     {
-      "id": "hp-laserjet-pro-4003dw",
-      "name": "HP LaserJet Pro 4003dw — Réseau",
+      "id": "HP LaserJet M111w",
+      "name": "HP LaserJet M111w",
       "category": "Imprimantes",
-      "priceFrom": 265000,
+      "priceFrom": 125000,
       "badge": "Haute cadence",
-      "description": "Imprimante laser monochrome rapide (40 ppm) avec recto-verso automatique pour PME et administrations.",
+      "description": "✅ Ultra-compacte : La plus petite imprimante laser de sa catégorie\n✅ Connexion Wi-Fi intégrée : Imprimez facilement sans câble\n✅ Vitesse : Jusqu’à 20 pages par minute",
       "specs": [
         {
           "label": "Vitesse",
-          "value": "40 pages / minute (A4)"
+          "value": " Vitesse : Jusqu’à 20 pages par minute"
         },
         {
           "label": "Fonctions",
-          "value": "Recto-verso auto · Ethernet & Wi-Fi"
+          "value": "Connexion Wi-Fi intégrée : Imprimez facilement sans câble "
         },
         {
-          "label": "Volume conseillé",
-          "value": "Jusqu'à 4 000 pages / mois"
+          "label": "Ultra-compacte ",
+          "value": "Ultra-compacte : La plus petite imprimante laser de sa catégorie "
         }
       ],
-      "image": "/assets/prod-printer-hp.svg"
+      "image": "/assets/uploads/imprimante-laser-monochrome-hp-laserjet-m111w-7md68a-1-.jpg"
     },
     {
       "id": "kit-cameras-ip-pro",
