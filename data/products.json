@@ -162,27 +162,27 @@
       "image": "/assets/uploads/affiche_cles_usb_1080x1080-1-.png"
     },
     {
-      "id": "hp-elitebook-840-g10",
-      "name": "HP EliteBook 840 G10 — Direction",
+      "id": "HP EliteBook 840 G7, i5-10210U",
+      "name": "HP EliteBook 840 G7, i5-10210U",
       "category": "PC portables",
-      "priceFrom": 640000,
+      "priceFrom": 300000,
       "badge": "Direction & DAF",
-      "description": "Ultrabook aluminium 14\" haute autonomie conçu pour les dirigeants, DAF et chefs de mission.",
+      "description": "ProcessorIntel Core i5-10210U 4c/8t 4 x 1.6 - 4.2 GHz, Comet Lake-U\nGraphics adapterIntel UHD Graphics 620\nMemory8 GB  \n, DDR4-2666\nDisplay14.00 inch 16:9, 1920 x 1080 pixel 157 PPI, IPS, glossy: yes, 60 Hz\nStorage256 GB NVMe, 256 GB  \nConnections2 USB 3.0 / 3.1 Gen1, 2 Thunderbolt, 1 HDMI, Audio Connections: 3.5mm, 1 Fingerprint Reader, NFC, Brightness Sensor\nNetworkingIntel Wi-Fi 6 AX201 (a/b/g/h/n = Wi-Fi 4/ac = Wi-Fi 5/ax = Wi-Fi 6/), Bluetooth 5.1, LTE-A\nSizeheight x width x depth (in mm): 17.9 x 324 x 215 ( = 0.7 x 12.76 x 8.46 in)\nBattery53 Wh Lithium-Ion, 3-cell\nOperating SystemMicrosoft Windows 10 Pro 64 Bit\nCameraWebcam: HD 720p\nAdditional featuresSpeakers: Stereo, Keyboard: Chiclet, 36 Months Warranty\nWeight1.32 kg ( = 46.56 oz / 2.91 pounds)\nPrice1350 Euro\nLinksHP homepage",
       "specs": [
         {
           "label": "Processeur",
-          "value": "Intel Core i7 (13e gén.)"
+          "value": "i5-10210U"
         },
         {
           "label": "Mémoire / Stockage",
-          "value": "16 Go RAM · SSD NVMe 512 Go"
+          "value": "8 Go RAM · SSD NVMe 512 Go"
         },
         {
           "label": "Garantie & Support",
           "value": "1 an + support prioritaire 48 h"
         }
       ],
-      "image": "/assets/prod-laptop.svg"
+      "image": "/assets/uploads/oif.webp"
     },
     {
       "id": "onduleur-eaton-1600va",
