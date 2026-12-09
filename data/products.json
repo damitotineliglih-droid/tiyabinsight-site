@@ -1,16 +1,16 @@
 {
   "products": [
     {
-      "id": "hp-probook-450-g10",
-      "name": "HP ProBook 450 G10 — Professionnel",
+      "id": "HP ProBook 460 G11",
+      "name": "HP ProBook 460 G11 Intel Core Ultra 5 125U | 16GB DDR5-5600Mhz | 512GB PCIe Gen4 NVMe SSD | Ecran 16 Pouces WUXGA",
       "category": "PC portables",
-      "priceFrom": 485000,
+      "priceFrom": 585000,
       "badge": "Recommandé PME",
       "description": "Portable professionnel 15,6\" conçu pour la gestion financière, Excel avancé et Power BI en mobilité.",
       "specs": [
         {
           "label": "Processeur",
-          "value": "Intel Core i5 (13e gén.)"
+          "value": "Intel Core Ultra 5 125U "
         },
         {
           "label": "Mémoire / Stockage",
@@ -21,7 +21,7 @@
           "value": "1 an constructeur + support 48 h"
         }
       ],
-      "image": "/assets/prod-laptop.svg"
+      "image": "/assets/uploads/pc-hp-ultra-5.jpg"
     },
     {
       "id": "hp-pro-tower-290-g9",
